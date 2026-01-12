@@ -3,12 +3,12 @@ stepsCompleted: [1, 2]
 inputDocuments: []
 workflowType: 'prd'
 lastStep: 0
-project_name: 'Bmad2'
+project_name: 'To-Do List'
 user_name: 'HP'
 date: '2026-01-10T18:27:51+05:30'
 ---
 
-# Product Requirements Document - Bmad2
+# Product Requirements Document - To-Do List
 
 **Author:** HP
 **Date:** 2026-01-10T18:27:51+05:30
