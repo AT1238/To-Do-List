@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <title>To-Do List</title>
+</head>
+
+<body>
+  <div id="app">
+    <header>
+      <h1>My Tasks</h1>
+      <p id="current-date">Fetching date...</p>
+    </header>
+
+    <div class="board">
+      <!-- To Do Column -->
+      <div class="column" id="todo-col">
+        <div class="column-header">
+          <div class="header-title">
+            <span class="dot status-todo"></span>
+            <h2>To Do</h2>
+          </div>
+          <span class="count" id="todo-count">0</span>
+        </div>
+
+        <div class="add-task-container">
+          <input type="text" id="new-task-input" placeholder="Add a new task..." />
+          <button id="add-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="task-list" id="todo-list">
+          <!-- Tasks will be injected here -->
+        </div>
+      </div>
+
+      <!-- In Progress Column -->
+      <div class="column" id="inprogress-col">
+        <div class="column-header">
+          <div class="header-title">
+            <span class="dot status-progress"></span>
+            <h2>In Progress</h2>
+          </div>
+          <span class="count" id="inprogress-count">0</span>
+        </div>
+        <div class="task-list" id="inprogress-list"></div>
+      </div>
+
+      <!-- Completed Column -->
+      <div class="column" id="completed-col">
+        <div class="column-header">
+          <div class="header-title">
+            <span class="dot status-completed"></span>
+            <h2>Completed</h2>
+          </div>
+          <span class="count" id="completed-count">0</span>
+        </div>
+        <div class="task-list" id="completed-list"></div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/main.js"></script>
+</body>
+
+</html>

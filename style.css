@@ -1,0 +1,307 @@
+:root {
+  /* Premium Dark Palette */
+  --bg-color: #0f1115;
+  --surface-color: rgba(30, 32, 38, 0.6);
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --primary-accent: #646cff;
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+
+  /* Status Colors */
+  --color-todo: #ff4757;
+  --color-progress: #ffa502;
+  --color-completed: #2ed573;
+
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.05);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  --backdrop-blur: blur(12px);
+
+  font-family: 'Outfit', sans-serif;
+  line-height: 1.5;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(circle at 15% 50%, rgba(100, 108, 255, 0.08), transparent 25%),
+    radial-gradient(circle at 85% 30%, rgba(255, 71, 87, 0.05), transparent 25%);
+}
+
+#app {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+header {
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  font-weight: 600;
+  background: linear-gradient(to right, #fff, #a1a1aa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#current-date {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+/* Board Layout */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  flex: 1;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .board {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Column Styles */
+.column {
+  background: var(--surface-color);
+  border: var(--glass-border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  min-height: 500px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.column.drag-over {
+  border-color: var(--primary-accent);
+  box-shadow: 0 0 20px rgba(100, 108, 255, 0.1);
+  background: rgba(40, 42, 50, 0.8);
+}
+
+.column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header-title h2 {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.status-todo {
+  background-color: var(--color-todo);
+  box-shadow: 0 0 8px var(--color-todo);
+}
+
+.status-progress {
+  background-color: var(--color-progress);
+  box-shadow: 0 0 8px var(--color-progress);
+}
+
+.status-completed {
+  background-color: var(--color-completed);
+  box-shadow: 0 0 8px var(--color-completed);
+}
+
+.count {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* Input Area */
+.add-task-container {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+#new-task-input {
+  flex: 1;
+  background: var(--glass-bg);
+  border: var(--glass-border);
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  color: white;
+  font-family: inherit;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+#new-task-input:focus {
+  outline: none;
+  border-color: var(--primary-accent);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+#add-btn {
+  background: var(--primary-accent);
+  border: none;
+  width: 42px;
+  border-radius: 12px;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+#add-btn:hover {
+  background: #535bf2;
+  transform: scale(1.05);
+}
+
+#add-btn:active {
+  transform: scale(0.95);
+}
+
+/* Task Cards */
+.task-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  padding: 1rem;
+  border-radius: 12px;
+  margin-bottom: 0.8rem;
+  transition: all 0.2s cubic-bezier(0.2, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.task-card:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.task-content {
+  margin-bottom: 0.8rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.task-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.delete-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  /* Default gray */
+  cursor: pointer;
+  padding: 4px;
+  transition: color 0.2s ease, transform 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.delete-btn:hover {
+  color: #ff4757;
+  /* Red on hover */
+  transform: scale(1.1);
+}
+
+/* Drag & Drop Physics Styles */
+body.dragging-active {
+  cursor: grabbing !important;
+  user-select: none;
+}
+
+body.dragging-active .task-card {
+  cursor: grabbing !important;
+}
+
+/* The floating card being dragged */
+.drag-ghost {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1000;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+  background: rgba(40, 42, 50, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transform-origin: center center;
+  will-change: transform;
+  /* Maintain size/style of original */
+  width: var(--ghost-width);
+  height: var(--ghost-height);
+  border-radius: 12px;
+  padding: 1rem;
+  backdrop-filter: blur(12px);
+}
+
+/* Placeholder in the list */
+.task-placeholder {
+  background: rgba(255, 255, 255, 0.02);
+  border: 2px dashed rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  margin-bottom: 0.8rem;
+  transition: all 0.2s ease;
+}
+
+/* Animations */
+@keyframes popIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

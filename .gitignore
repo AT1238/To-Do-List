@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build Output
+dist/
+server/public/
+
+# Database (Local)
+*.db
+*.sqlite
+
+# Executables & Binaries
+*.exe
+server/*.exe
+
+# Environment variables
+.env
+
+# System Files
+.DS_Store
+Thumbs.db
