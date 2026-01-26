@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Main Glass Panel -->
+        <div class="glass-panel grid-container">
+            <header class="calendar-header">
+                <div>
+                    <h1 id="current-month-year">January 2026</h1>
+                </div>
+                <div class="nav-buttons">
+                    <button id="prev-month" aria-label="Previous Month">←</button>
+                    <button id="next-month" aria-label="Next Month">→</button>
+                </div>
+            </header>
+
+            <!-- Weekday Headers -->
+            <div class="weekdays-grid">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <!-- Calendar Grid -->
+            <div id="calendar-grid" class="calendar-grid">
+                <!-- JS Generated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Day Detail Modal -->
+    <div id="detail-modal" class="modal">
+        <div class="detail-panel">
+            <div class="detail-header">
+                <h2 id="modal-date-title">January 15</h2>
+                <button id="close-modal" class="close-btn">&times;</button>
+            </div>
+
+            <div class="detail-body">
+                <div id="task-list" class="task-list">
+                    <!-- Tasks will appear here -->
+                    <!-- Example:
+                    <div class="task-list-item">
+                        <span class="task-time">10:00 AM</span>
+                        <div class="task-info">
+                            <span class="task-title">Math Exam</span>
+                            <span class="task-tag tag-exam">Exam</span>
+                        </div>
+                    </div>
+                    -->
+                </div>
+                <div id="empty-state"
+                    style="text-align: center; color: var(--text-secondary); margin-top: 2rem; display: none;">
+                    No tasks for this day.
+                </div>
+            </div>
+
+            <div class="detail-footer">
+                <form id="quick-add-form" class="quick-add-form">
+                    <input type="text" id="quick-title" class="input-title" placeholder="New entry..." required
+                        autocomplete="off">
+                    <input type="time" id="quick-time" class="input-time">
+                    <select id="quick-type">
+                        <option value="assignment">Assignment</option>
+                        <option value="exam">Exam</option>
+                    </select>
+                    <button type="submit" class="add-btn">+</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
